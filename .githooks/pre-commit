@@ -1,0 +1,24 @@
+#!/bin/sh
+# Reject staged filemode alterations on existing files (e.g. 100644 -> 100755).
+#
+# Why: this repo is edited both on the macOS host and inside a Docker Sandbox
+# (virtiofs mount). The two sides can see DIFFERENT exec bits for the same
+# file — a mode flip on one side is invisible on the other — so a mode-only
+# diff here is mount noise, never intent. Nothing in this repo changes mode
+# after creation (only scripts/*.sh and .githooks/* are executable, from birth).
+#
+# Fix:      chmod 644 <file>          (chmod +x only for new shell scripts)
+# Override: git commit --no-verify    (if a mode change is genuinely intended)
+
+bad=$(git diff --cached --raw | awk '
+  substr($1, 2) != $2 && substr($1, 2) != "000000" && $2 != "000000" {
+    print "  " substr($1, 2) " -> " $2 "  " $NF
+  }')
+
+if [ -n "$bad" ]; then
+  echo "pre-commit: refusing to commit filemode changes (virtiofs mount noise?):" >&2
+  echo "$bad" >&2
+  echo "fix with chmod 644 <file>, or bypass with --no-verify if intended." >&2
+  exit 1
+fi
+exit 0

@@ -1,0 +1,23 @@
+# Editor / IDE
+.idea/
+*.swp
+*~
+.DS_Store
+
+# Local dumps & scratch (never commit pasted UI dumps)
+tmp/
+*.local.lua
+
+# Exchange folder — dump drop zone; artifacts never committed (README is the exception)
+exchange/*
+!exchange/README.md
+
+# LLM dev-context — lives on disk for local sessions, never tracked
+.claude/
+/CLAUDE.md
+.superpowers/
+docs/superpowers/
+
+# Lua artifacts
+*.o
+luac.out

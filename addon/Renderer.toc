@@ -1,0 +1,10 @@
+## Interface: 11508
+## Title: Renderer
+## Notes: Dump resolved UI geometry (frame rects) for offline rendering & analysis
+## Author: kAldown
+## Version: 1.0.0
+## SavedVariables: RendererDB
+## X-Category: Development Tools
+
+Serialize.lua
+Renderer.lua
