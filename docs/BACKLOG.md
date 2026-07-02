@@ -32,6 +32,12 @@ with `paintedOverlap`/`paintedExposed` rules → A: real-art SVG compositing fro
 C/in-game pixel sampling is proven impossible), acceptance tests on the two fixtures, and the
 limitations that remain: **`docs/research-art-aware-dumps.md`**.
 
+Tier 0 shipped (2026-07-02): fileID/atlas surfaced on finding parts + SVG tooltips; painted-chrome
+warning block (`tools/lib/artdb.lua`); producer captures `texCoord`/`drawSubLevel`/`blendMode`/
+`atlasInfo` (schema still 1). Also: PROTOCOL.md moved into `tools/` (self-contained consumer
+copies, quickstart §0, transpose §3.1, SVG legend §5.1, limits §5.2). Remaining: Tier 1
+(painted-feature DB + `paintedOverlap`/`paintedExposed` rules), Tier 2 (art-cache SVG compositing).
+
 ## P2 — Scale & ergonomics
 
 - The `GFAHAuctionFrame` subtree is **>4000 regions and hit the `maxRegions` cap** (`meta.caps.truncated
