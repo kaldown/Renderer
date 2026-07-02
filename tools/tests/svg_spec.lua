@@ -95,3 +95,13 @@ H.test("a region in both a real and a suppressed collision is drawn red (real wi
   t.contains(s, "#ff4040")   -- real collision wins: drawn red
   t.absent(s, "#c8a24a")     -- never muted when also named by a real finding
 end)
+
+H.test("texture tooltips carry the fileID", function(t)
+  local m = model({
+    { id = "R", type = "Frame", x = 0, y = 0, w = 100, h = 100, visible = true },
+    { id = "T1", type = "Texture", parent = "R", x = 0, y = 0, w = 60, h = 60, visible = true,
+      drawLayer = "ARTWORK", texture = 130688 },
+  })
+  local s = svg.render(m, {})
+  t.contains(s, "T1 tex=130688")
+end)

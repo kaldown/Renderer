@@ -39,6 +39,7 @@ local function partRef(rec)
     name = rec.name, drawLayer = rec.drawLayer, level = rec.level, strata = rec.strata,
     x = rec.x, y = rec.y, w = rec.w, h = rec.h,
     text = rec.text, stringWidth = rec.stringWidth,
+    texture = rec.texture, atlas = rec.atlas,
   }
 end
 

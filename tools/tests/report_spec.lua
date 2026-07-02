@@ -56,3 +56,18 @@ H.test("report always ends with the guide footer", function(t)
   local f, m = classified()
   t.contains(report.format(f, m), "Guide: PROTOCOL.md")
 end)
+
+H.test("finding parts print texture fileID and atlas when present", function(t)
+  local dump = { meta = { schema = 1, root = "R" }, regions = {
+    { id = "R", type = "Frame", x = 0, y = 0, w = 100, h = 100, shown = true, visible = true, level = 1 },
+    { id = "T1", type = "Texture", parent = "R", x = 0, y = 0, w = 60, h = 60, shown = true, visible = true,
+      drawLayer = "ARTWORK", texture = 130688 },
+    { id = "T2", type = "Texture", parent = "R", x = 30, y = 30, w = 60, h = 60, shown = true, visible = true,
+      drawLayer = "ARTWORK", texture = "Interface\\AddOns\\X\\art", atlas = "some-atlas" },
+  } }
+  local m = assert(load.index(dump))
+  local f = checks.run(m)
+  local s = report.format(f, m, { all = true })
+  t.contains(s, "tex=130688")
+  t.contains(s, "atlas=some-atlas")
+end)

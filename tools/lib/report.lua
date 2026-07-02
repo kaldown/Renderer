@@ -25,6 +25,8 @@ local function partLine(p)
   bits[#bits + 1] = " rect=" .. rectStr(p)
   if p.text and p.text ~= "" then bits[#bits + 1] = ' text="' .. tostring(p.text) .. '"' end
   if p.stringWidth ~= nil then bits[#bits + 1] = " strW=" .. fnum(p.stringWidth) end
+  if p.texture ~= nil then bits[#bits + 1] = " tex=" .. tostring(p.texture) end
+  if p.atlas then bits[#bits + 1] = " atlas=" .. tostring(p.atlas) end
   return table.concat(bits)
 end
 

@@ -102,9 +102,12 @@ function M.render(model, findings, opts)
         stroke, fill, fillOp = "#66aa66", "#000000", "0"
       end
 
+      local tip = tostring(rec.id)
+      if rec.texture ~= nil then tip = tip .. " tex=" .. tostring(rec.texture) end
+      if rec.atlas then tip = tip .. " atlas=" .. tostring(rec.atlas) end
       emit(string.format(
         '<rect x="%s" y="%s" width="%s" height="%s" fill="%s" fill-opacity="%s" stroke="%s" stroke-width="0.4"><title>%s</title></rect>',
-        fnum(x), fnum(y), fnum(w), fnum(h), fill, fillOp, stroke, esc(rec.id)))
+        fnum(x), fnum(y), fnum(w), fnum(h), fill, fillOp, stroke, esc(tip)))
 
       if isText and rec.text and rec.text ~= "" then
         emit(string.format('<text x="%s" y="%s" fill="#e8e8e8">%s</text>',
