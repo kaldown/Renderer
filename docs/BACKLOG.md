@@ -23,6 +23,15 @@ Browse result rows show **truncated item names** ("Notched Shortsword", "Sturdy 
 narrow**, so long names clip and collide with the Level field. Next: grep those ids in the GuildFound AH
 source, confirm the column width/anchor, propose the fix, verify with a fresh dump.
 
+## P2 — Art-aware dumps (researched 2026-07-02, ready to build)
+
+Dumps record WHERE regions are, never WHAT their art paints — proven blind to "widget on painted
+chrome" and "painted pseudo-widgets" (fixtures in `exchange/art-aware-research/`). Research doc
+with verdicts, tiered plan (D: fileID surfacing + painted-chrome warnings → B: painted-feature DB
+with `paintedOverlap`/`paintedExposed` rules → A: real-art SVG compositing from a local PNG cache;
+C/in-game pixel sampling is proven impossible), acceptance tests on the two fixtures, and the
+limitations that remain: **`docs/research-art-aware-dumps.md`**.
+
 ## P2 — Scale & ergonomics
 
 - The `GFAHAuctionFrame` subtree is **>4000 regions and hit the `maxRegions` cap** (`meta.caps.truncated
