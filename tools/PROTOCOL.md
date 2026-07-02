@@ -152,6 +152,10 @@ top-left Y-down space; the *report* always speaks WoW coordinates.
 | `atlas` | `GetAtlas()`. |
 | `vertexColor` | `{ r, g, b, a }`. |
 | `drawLayer` | As above. |
+| `texCoord` | Crop within the file. Axis-aligned: `{ l, r, t, b }`; rotated/skewed: 8 raw coords `{ULx,ULy,LLx,LLy,URx,URy,LRx,LRy}`. **Absent = whole file.** |
+| `drawSubLevel` | `GetDrawLayer()` second return — ordering within the draw layer. |
+| `blendMode` | `GetBlendMode()` — e.g. `BLEND`, `ADD`. |
+| `atlasInfo` | Resolved `C_Texture.GetAtlasInfo(atlas)`: `{ file, l, r, t, b }`. |
 
 ### Frame-like extras (any type that is not FontString/Texture)
 

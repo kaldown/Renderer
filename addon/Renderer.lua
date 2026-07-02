@@ -29,9 +29,9 @@ local serializeDump = ns.serializeDump
 local function guard(obj, method, ...)
   local fn = obj[method]
   if not fn then return nil end
-  local ok, a, b, c, d = pcall(fn, obj, ...)
+  local ok, a, b, c, d, e, f, g, h = pcall(fn, obj, ...)
   if not ok then return nil end
-  return a, b, c, d
+  return a, b, c, d, e, f, g, h
 end
 
 local function getName(obj)
@@ -99,10 +99,35 @@ local function recordFor(obj, id, parentId, parentKey)
     local dl = guard(obj, "GetDrawLayer"); if dl then rec.drawLayer = dl end
   elseif ot == "Texture" then
     local tex = guard(obj, "GetTexture"); if tex ~= nil then rec.texture = tex end
-    local atlas = guard(obj, "GetAtlas"); if atlas then rec.atlas = atlas end
+    local atlas = guard(obj, "GetAtlas")
+    if atlas then
+      rec.atlas = atlas
+      if C_Texture and C_Texture.GetAtlasInfo then
+        local ok, info = pcall(C_Texture.GetAtlasInfo, atlas)
+        if ok and type(info) == "table" then
+          rec.atlasInfo = { file = info.file, l = info.leftTexCoord, r = info.rightTexCoord,
+                            t = info.topTexCoord, b = info.bottomTexCoord }
+        end
+      end
+    end
     local r, g, b, a = guard(obj, "GetVertexColor")
     if type(r) == "number" then rec.vertexColor = { r = r, g = g, b = b, a = a } end
-    local dl = guard(obj, "GetDrawLayer"); if dl then rec.drawLayer = dl end
+    local dl, sub = guard(obj, "GetDrawLayer")
+    if dl then rec.drawLayer = dl end
+    if type(sub) == "number" then rec.drawSubLevel = sub end
+    local bm = guard(obj, "GetBlendMode"); if bm then rec.blendMode = bm end
+    local ULx, ULy, LLx, LLy, URx, URy, LRx, LRy = guard(obj, "GetTexCoord")
+    if type(ULx) == "number" and type(LRy) == "number" then
+      local axisAligned = ULx == LLx and URx == LRx and ULy == URy and LLy == LRy
+      if axisAligned then
+        -- omit the identity (full texture) to keep dumps small; absent means "whole file"
+        if not (ULx == 0 and URx == 1 and ULy == 0 and LLy == 1) then
+          rec.texCoord = { l = ULx, r = URx, t = ULy, b = LLy }
+        end
+      else
+        rec.texCoord = { ULx, ULy, LLx, LLy, URx, URy, LRx, LRy }
+      end
+    end
   else
     -- frame-like
     local strata = guard(obj, "GetFrameStrata"); if strata then rec.strata = strata end

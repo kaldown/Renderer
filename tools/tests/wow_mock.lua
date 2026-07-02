@@ -34,7 +34,13 @@ function M.mockObj(def)
   function o:GetJustifyH() return self._props.justifyH end
   function o:GetJustifyV() return self._props.justifyV end
   function o:GetFont() local f = self._props.font; if f then return f.path, f.size, f.flags end end
-  function o:GetDrawLayer() return self._props.drawLayer end
+  function o:GetDrawLayer() return self._props.drawLayer, self._props.drawSubLevel end
+  function o:GetBlendMode() return self._props.blendMode end
+  function o:GetTexCoord()
+    local tc = self._props.texCoord
+    if tc then return unpack(tc) end            -- 8 values: ULx,ULy,LLx,LLy,URx,URy,LRx,LRy
+    return 0, 0, 0, 1, 1, 0, 1, 1               -- WoW default (full texture)
+  end
   function o:GetTexture() return self._props.texture end
   function o:GetAtlas() return self._props.atlas end
   function o:GetVertexColor() local c = self._props.vertexColor; if c then return c.r, c.g, c.b, c.a end end
@@ -58,6 +64,13 @@ function M.loadAddon(opts)
   env.date = os.date
   env.GetBuildInfo = function() return "1.15.7", "58238", "Jul 1 2026", 11507 end
   env.GetPhysicalScreenSize = function() return 1920, 1080 end
+  env.C_Texture = {
+    GetAtlasInfo = function(name)
+      if name == "mock-atlas" then
+        return { file = 131139, leftTexCoord = 0.1, rightTexCoord = 0.9, topTexCoord = 0.2, bottomTexCoord = 0.8 }
+      end
+    end,
+  }
   env.GetAddOnMetadata = function(_, key) return key == "Version" and "1.0.0" or nil end
   env.CreateFrame = function() return makeStub() end
   env.SlashCmdList = {}

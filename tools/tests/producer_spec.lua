@@ -72,3 +72,42 @@ H.test("addon dump normalizes geometry and is analyzable by the checker", functi
   end
   t.ok(hit, "expected the planted OverlapA/OverlapB overlap to be reported")
 end)
+
+H.test("texture records carry texCoord/drawSubLevel/blendMode/atlasInfo when set", function(t)
+  local env = mock.loadAddon()
+  local tex = mockObj({ type = "Texture", name = "ArtTex", rect = { 0, 0, 10, 10 }, props = {
+    drawLayer = "ARTWORK", drawSubLevel = 2, blendMode = "ADD", texture = 130688,
+    texCoord = { 0.25, 0, 0.25, 1, 0.75, 0, 0.75, 1 },   -- axis-aligned crop l=.25 r=.75 t=0 b=1
+    atlas = "mock-atlas",
+  } })
+  env.MockRoot = mockObj({ type = "Frame", name = "MockRoot", rect = { 0, 0, 100, 100 },
+    props = { level = 1 }, regions = { tex } })
+  env.SlashCmdList["UIDUMP"]("MockRoot")
+  local rec
+  for _, r in ipairs(env.RendererDB.lastDump.regions) do if r.id == "ArtTex" then rec = r end end
+  t.ok(rec, "ArtTex record missing")
+  t.eq(rec.drawSubLevel, 2)
+  t.eq(rec.blendMode, "ADD")
+  t.ok(rec.texCoord, "texCoord missing")
+  t.near(rec.texCoord.l, 0.25); t.near(rec.texCoord.r, 0.75)
+  t.near(rec.texCoord.t, 0);    t.near(rec.texCoord.b, 1)
+  t.ok(rec.atlasInfo, "atlasInfo missing")
+  t.eq(rec.atlasInfo.file, 131139)
+  t.near(rec.atlasInfo.l, 0.1)
+end)
+
+H.test("identity texCoord and missing APIs yield ABSENT fields, never wrong ones", function(t)
+  local env = mock.loadAddon()
+  local plain = mockObj({ type = "Texture", name = "PlainTex", rect = { 0, 0, 10, 10 },
+    props = { drawLayer = "ARTWORK", texture = 42 } })
+  plain.GetBlendMode = nil                        -- API missing on this client
+  env.MockRoot = mockObj({ type = "Frame", name = "MockRoot", rect = { 0, 0, 100, 100 },
+    props = { level = 1 }, regions = { plain } })
+  env.SlashCmdList["UIDUMP"]("MockRoot")
+  local rec
+  for _, r in ipairs(env.RendererDB.lastDump.regions) do if r.id == "PlainTex" then rec = r end end
+  t.ok(rec, "PlainTex record missing")
+  t.eq(rec.texCoord, nil, "identity texCoord must be omitted")
+  t.eq(rec.blendMode, nil)
+  t.eq(rec.atlasInfo, nil)
+end)
