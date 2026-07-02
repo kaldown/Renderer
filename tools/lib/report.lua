@@ -3,6 +3,8 @@
 -- so a reader can debug from the text alone. Real findings show by default;
 -- suppressed chrome is summarized as a count unless opts.all is set.
 
+local artdb = require("lib.artdb")
+
 local M = {}
 
 local function fnum(x)
@@ -107,6 +109,18 @@ function M.format(findings, model, opts)
     else
       lines[#lines + 1] = string.format(
         "%d finding(s) suppressed as chrome - run with --all to see them", #chrome)
+    end
+  end
+
+  local warns = artdb.paintedWarnings(model)
+  if #warns > 0 then
+    lines[#lines + 1] = ""
+    lines[#lines + 1] = string.format(
+      "WARNING: painted-chrome art present - %d region(s) paint files with known painted pseudo-widgets", #warns)
+    lines[#lines + 1] = "(title strips, button plates). Geometry-only reasoning is unsafe inside their bounds;"
+    lines[#lines + 1] = "see PROTOCOL.md 'What dumps cannot prove'."
+    for _, w in ipairs(warns) do
+      lines[#lines + 1] = string.format("  %s tex=%s - %s", tostring(w.id), tostring(w.fileID), w.label)
     end
   end
 

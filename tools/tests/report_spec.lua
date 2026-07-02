@@ -71,3 +71,37 @@ H.test("finding parts print texture fileID and atlas when present", function(t)
   t.contains(s, "tex=130688")
   t.contains(s, "atlas=some-atlas")
 end)
+
+H.test("known painted-chrome art triggers the report warning block", function(t)
+  local dump = { meta = { schema = 1, root = "R" }, regions = {
+    { id = "R", type = "Frame", x = 0, y = 0, w = 100, h = 100, shown = true, visible = true },
+    { id = "TopLeft", type = "Texture", parent = "R", x = 0, y = 0, w = 60, h = 60, shown = true, visible = true,
+      drawLayer = "ARTWORK", texture = 130688 },
+  } }
+  local m = assert(load.index(dump))
+  local s = report.format({}, m)
+  t.contains(s, "WARNING: painted-chrome art present")
+  t.contains(s, "TopLeft")
+  t.contains(s, "130688")
+  t.contains(s, "What dumps cannot prove")
+end)
+
+H.test("no warning block without known painted-chrome art", function(t)
+  local dump = { meta = { schema = 1, root = "R" }, regions = {
+    { id = "R", type = "Frame", x = 0, y = 0, w = 100, h = 100, shown = true, visible = true },
+    { id = "T", type = "Texture", parent = "R", x = 0, y = 0, w = 60, h = 60, shown = true, visible = true,
+      drawLayer = "ARTWORK", texture = 999999 },
+  } }
+  local m = assert(load.index(dump))
+  t.absent(report.format({}, m), "WARNING: painted-chrome")
+end)
+
+H.test("hidden regions do not trigger the painted-chrome warning", function(t)
+  local dump = { meta = { schema = 1, root = "R" }, regions = {
+    { id = "R", type = "Frame", x = 0, y = 0, w = 100, h = 100, shown = true, visible = true },
+    { id = "TopLeft", type = "Texture", parent = "R", x = 0, y = 0, w = 60, h = 60, shown = false, visible = false,
+      drawLayer = "ARTWORK", texture = 130688 },
+  } }
+  local m = assert(load.index(dump))
+  t.absent(report.format({}, m), "WARNING: painted-chrome")
+end)
