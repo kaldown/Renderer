@@ -6,8 +6,8 @@ screenshots**. The engine's own `GetRect()` geometry is exported from the runnin
 offline into an SVG wireframe plus a ranked issue report.
 
 **→ The full usage contract — protocol loop, delivery rules, dump schema, how to read the report —
-is [PROTOCOL.md](PROTOCOL.md).** That one file is everything a consuming repo needs; this README
-covers install and development only.
+is [tools/PROTOCOL.md](tools/PROTOCOL.md).** That one file is everything a consuming repo needs; this
+README covers install and development only.
 
 ## Two halves, two runtimes
 
@@ -44,8 +44,8 @@ lua5.1 tools/render.lua exchange/ui-dump.lua --all    # also show suppressed des
 ```
 
 `exchange/` is this repo's gitignored drop zone — dumps and rendered artifacts never enter git.
-Consuming repos use their own `tmp/` instead; see [PROTOCOL.md §3](PROTOCOL.md#3-delivery-contract)
-for the delivery contract and [§5](PROTOCOL.md#5-reading-the-report) for reading the output.
+Consuming repos use their own `tmp/` instead; see [tools/PROTOCOL.md §3](tools/PROTOCOL.md#3-delivery-contract)
+for the delivery contract and [§5](tools/PROTOCOL.md#5-reading-the-report) for reading the output.
 
 ## Develop
 
@@ -59,7 +59,7 @@ producer↔consumer schema compatibility is verified without a client.
 
 ## Documentation map
 
-- **[PROTOCOL.md](PROTOCOL.md)** — the canonical usage contract (start here).
+- **[tools/PROTOCOL.md](tools/PROTOCOL.md)** — the canonical usage contract (travels with every consumer copy; start here).
 - [`docs/BACKLOG.md`](docs/BACKLOG.md) — roadmap.
 - [`docs/design.md`](docs/design.md) — historical design rationale.
 - [`exchange/README.md`](exchange/README.md) — this repo's dump drop zone (where to leave files for review).

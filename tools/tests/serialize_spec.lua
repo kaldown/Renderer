@@ -1,6 +1,12 @@
 -- Proves the ADDON's serializer (addon/Serialize.lua, pure Lua) produces output
 -- the CONSUMER can load — i.e. producer/consumer schema compatibility, verified
 -- without a WoW client. Run from the repo root.
+-- Consumer copies of tools/ don't carry addon/ - skip the addon-simulation specs there.
+do
+  local f = io.open("addon/Serialize.lua", "r")
+  if not f then print("SKIP  " .. (... or "spec") .. " (no addon/ beside tools/ - consumer copy)") return end
+  f:close()
+end
 local H = require("tests.harness")
 local load = require("lib.load")
 

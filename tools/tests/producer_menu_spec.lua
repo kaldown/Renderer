@@ -1,6 +1,12 @@
 -- Headless tests for the /uidump popup menu logic (candidate discovery, the menu
 -- model, and click-equals-command equivalence). The UI itself (CreateFrame) is
 -- stubbed by tests/wow_mock.lua; we test the pure logic the addon exposes on ns.
+-- Consumer copies of tools/ don't carry addon/ - skip the addon-simulation specs there.
+do
+  local f = io.open("addon/Serialize.lua", "r")
+  if not f then print("SKIP  " .. (... or "spec") .. " (no addon/ beside tools/ - consumer copy)") return end
+  f:close()
+end
 local H = require("tests.harness")
 local mock = require("tests.wow_mock")
 

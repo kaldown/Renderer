@@ -2,6 +2,12 @@
 -- Drives /uidump on a synthetic frame tree, then feeds the produced dump through
 -- the CONSUMER. Validates the id scheme, cycle guard, rect normalization, and
 -- record building without a game client. Run from the repo root.
+-- Consumer copies of tools/ don't carry addon/ - skip the addon-simulation specs there.
+do
+  local f = io.open("addon/Serialize.lua", "r")
+  if not f then print("SKIP  " .. (... or "spec") .. " (no addon/ beside tools/ - consumer copy)") return end
+  f:close()
+end
 local H = require("tests.harness")
 local mock = require("tests.wow_mock")
 local load = require("lib.load")
