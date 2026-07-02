@@ -108,6 +108,9 @@ function M.format(findings, model, opts)
     end
   end
 
+  lines[#lines + 1] = ""
+  lines[#lines + 1] = "Guide: PROTOCOL.md (beside render.lua) - how to dump, transpose, re-render, and read this report & SVG."
+
   return table.concat(lines, "\n")
 end
 

@@ -49,3 +49,10 @@ H.test("a real finding block includes parts and a metrics line", function(t)
   t.contains(s, "CHRow1Level")   -- the other part of the overlap block
   t.contains(s, "overlap=")      -- siblingOverlap metrics line
 end)
+
+H.test("report always ends with the guide footer", function(t)
+  local clean = report.format({}, { regions = { {} } })
+  t.contains(clean, "Guide: PROTOCOL.md")
+  local f, m = classified()
+  t.contains(report.format(f, m), "Guide: PROTOCOL.md")
+end)
